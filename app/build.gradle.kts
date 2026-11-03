@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -6,10 +8,21 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+val localProps = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
+
 android {
     namespace = "com.project.pelisense"
     compileSdk {
         version = release(37)
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
     }
 
     defaultConfig {
@@ -20,6 +33,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "TMDB_BASE_URL", "\"${localProps.getProperty("TMDB_BASE_URL") ?: ""}\"")
+        buildConfigField("String", "AUTHENTICATION_TOKEN", "\"${localProps.getProperty("AUTHENTICATION_TOKEN") ?: ""}\"")
     }
 
     buildTypes {
@@ -32,9 +48,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
-    }
-    buildFeatures {
-        compose = true
     }
 }
 
@@ -78,4 +91,10 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
 
 
+    // retrofit
+
+    implementation(libs.retrofit)
+    implementation(libs.converter.kotlinx.serialization)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.logging.interceptor)
 }
