@@ -39,7 +39,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.project.pelisense.domain.data.Movie
+import com.project.pelisense.domain.data.movies.MovieDetailed
 import com.project.pelisense.ui.components.CyberBadge
 import com.project.pelisense.ui.components.CyberButton
 import com.project.pelisense.ui.components.CyberGlassCard
@@ -55,7 +55,7 @@ import com.project.pelisense.ui.theme.TechFontFamily
 
 @Composable
 fun MovieDetailsScreen(
-    movie: Movie,
+    movieDetailed: MovieDetailed,
     onBackClick: () -> Unit,
     onProfileClick: () -> Unit
 ) {
@@ -98,7 +98,7 @@ fun MovieDetailsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(340.dp)
-                        .background(Color(movie.posterColor))
+                        .background(Color(movieDetailed.posterColor))
                 ) {
                     // Futuristic Background Pattern
                     Canvas(modifier = Modifier.fillMaxSize()) {
@@ -136,7 +136,7 @@ fun MovieDetailsScreen(
                             .padding(20.dp)
                     ) {
                         Text(
-                            text = movie.title,
+                            text = movieDetailed.title,
                             style = MaterialTheme.typography.displayLarge.copy(
                                 fontFamily = TechFontFamily,
                                 fontWeight = FontWeight.Bold,
@@ -149,10 +149,10 @@ fun MovieDetailsScreen(
 
                         // Badges Row
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            CyberBadge(text = movie.year)
-                            CyberBadge(text = movie.duration)
-                            CyberBadge(text = movie.mpaaRating)
-                            CyberBadge(text = "⭐ ${movie.rating}", icon = Icons.Default.Star)
+                            CyberBadge(text = movieDetailed.year)
+                            CyberBadge(text = movieDetailed.duration)
+                            CyberBadge(text = movieDetailed.mpaaRating)
+                            CyberBadge(text = "⭐ ${movieDetailed.rating}", icon = Icons.Default.Star)
                         }
 
                         Spacer(modifier = Modifier.height(20.dp))
@@ -197,7 +197,7 @@ fun MovieDetailsScreen(
                             Spacer(modifier = Modifier.height(12.dp))
 
                             Text(
-                                text = movie.synopsis,
+                                text = movieDetailed.synopsis,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = CyberOnSurfaceVariant
                             )
@@ -238,7 +238,7 @@ fun MovieDetailsScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(16.dp)
                             ) {
-                                movie.cast.forEach { castMember ->
+                                movieDetailed.cast.forEach { castMember ->
                                     Column(
                                         horizontalAlignment = Alignment.CenterHorizontally,
                                         modifier = Modifier.weight(1f)
@@ -323,13 +323,13 @@ fun MovieDetailsScreen(
 
                             Spacer(modifier = Modifier.height(16.dp))
 
-                            DetailRow(label = "DIRECTOR", value = movie.director)
+                            DetailRow(label = "DIRECTOR", value = movieDetailed.director)
                             Spacer(modifier = Modifier.height(12.dp))
-                            DetailRow(label = "GENRE", value = movie.genres.joinToString(" • "))
+                            DetailRow(label = "GENRE", value = movieDetailed.genres.joinToString(" • "))
                             Spacer(modifier = Modifier.height(12.dp))
-                            DetailRow(label = "BUDGET", value = movie.budget)
+                            DetailRow(label = "BUDGET", value = movieDetailed.budget)
                             Spacer(modifier = Modifier.height(12.dp))
-                            DetailRow(label = "GLOBAL REVENUE", value = movie.globalRevenue)
+                            DetailRow(label = "GLOBAL REVENUE", value = movieDetailed.globalRevenue)
                         }
                     }
                 }

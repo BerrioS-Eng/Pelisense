@@ -37,7 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.project.pelisense.domain.data.Movie
+import com.project.pelisense.domain.data.movies.MovieDetailed
 import com.project.pelisense.domain.data.SampleData
 import com.project.pelisense.ui.components.CyberBadge
 import com.project.pelisense.ui.components.CyberBottomBar
@@ -56,11 +56,11 @@ import com.project.pelisense.ui.theme.TechFontFamily
 
 @Composable
 fun MyListScreen(
-    onMovieClick: (Movie) -> Unit,
+    onMovieClick: (MovieDetailed) -> Unit,
     onTabSelected: (CyberTab) -> Unit,
     onBackClick: () -> Unit
 ) {
-    val savedMovies = SampleData.sampleMovies.filter { it.isSaved }
+    val savedMovies = SampleData.sampleMovieDetaileds.filter { it.isSaved }
 
     Scaffold(
         topBar = {
@@ -137,7 +137,7 @@ fun MyListScreen(
             // MOVIE CARDS LIST
             items(savedMovies) { movie ->
                 SavedMovieCard(
-                    movie = movie,
+                    movieDetailed = movie,
                     onMovieClick = { onMovieClick(movie) }
                 )
             }
@@ -147,7 +147,7 @@ fun MyListScreen(
 
 @Composable
 private fun SavedMovieCard(
-    movie: Movie,
+    movieDetailed: MovieDetailed,
     onMovieClick: () -> Unit
 ) {
     CyberGlassCard(
@@ -167,7 +167,7 @@ private fun SavedMovieCard(
                 modifier = Modifier
                     .width(120.dp)
                     .fillMaxSize()
-                    .background(Color(movie.posterColor))
+                    .background(Color(movieDetailed.posterColor))
             ) {
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     drawPath(
@@ -184,7 +184,7 @@ private fun SavedMovieCard(
                 // Rating Badge top left
                 Box(modifier = Modifier.padding(8.dp)) {
                     CyberBadge(
-                        text = "⭐ ${movie.rating}",
+                        text = "⭐ ${movieDetailed.rating}",
                         icon = Icons.Default.Star
                     )
                 }
@@ -200,16 +200,16 @@ private fun SavedMovieCard(
             ) {
                 Column {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        movie.genres.take(2).forEach { genre ->
+                        movieDetailed.genres.take(2).forEach { genre ->
                             CyberChip(text = genre)
                         }
-                        CyberChip(text = movie.year)
+                        CyberChip(text = movieDetailed.year)
                     }
 
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = movie.title,
+                        text = movieDetailed.title,
                         style = MaterialTheme.typography.headlineSmall.copy(
                             fontFamily = TechFontFamily,
                             fontWeight = FontWeight.Bold,

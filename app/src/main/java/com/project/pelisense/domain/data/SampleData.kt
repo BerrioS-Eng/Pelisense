@@ -1,28 +1,14 @@
 package com.project.pelisense.domain.data
 
+import com.project.pelisense.domain.data.movies.MovieDetailed
+
 data class CastMember(
     val name: String,
     val role: String,
     val imageUrl: String? = null
 )
 
-data class Movie(
-    val id: String,
-    val title: String,
-    val year: String,
-    val duration: String,
-    val rating: String,
-    val mpaaRating: String,
-    val genres: List<String>,
-    val matchPercentage: Int,
-    val synopsis: String,
-    val director: String,
-    val budget: String,
-    val globalRevenue: String,
-    val cast: List<CastMember>,
-    val posterColor: Long,
-    val isSaved: Boolean = false
-)
+
 
 data class UserProfile(
     val name: String = "Alex Cypher",
@@ -39,7 +25,7 @@ data class UserProfile(
 object SampleData {
     val sampleUser = UserProfile()
 
-    val heroMovie = Movie(
+    val heroMovieDetailed = MovieDetailed(
         id = "neon_horizon",
         title = "NEON HORIZON",
         year = "2042",
@@ -61,9 +47,9 @@ object SampleData {
         isSaved = true
     )
 
-    val sampleMovies = listOf(
-        heroMovie,
-        Movie(
+    val sampleMovieDetaileds = listOf(
+        heroMovieDetailed,
+        MovieDetailed(
             id = "silent_echoes",
             title = "SILENT ECHOES",
             year = "2024",
@@ -80,7 +66,7 @@ object SampleData {
             posterColor = 0xFF0A2229,
             isSaved = true
         ),
-        Movie(
+        MovieDetailed(
             id = "optic_mirror",
             title = "OPTIC MIRROR",
             year = "2040",
@@ -97,7 +83,7 @@ object SampleData {
             posterColor = 0xFF142B28,
             isSaved = false
         ),
-        Movie(
+        MovieDetailed(
             id = "ascension",
             title = "ASCENSION",
             year = "2024",

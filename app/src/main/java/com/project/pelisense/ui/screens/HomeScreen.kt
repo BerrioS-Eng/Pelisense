@@ -39,7 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.project.pelisense.domain.data.Movie
+import com.project.pelisense.domain.data.movies.MovieDetailed
 import com.project.pelisense.domain.data.SampleData
 import com.project.pelisense.ui.components.CyberBadge
 import com.project.pelisense.ui.components.CyberBottomBar
@@ -58,7 +58,7 @@ import com.project.pelisense.ui.theme.TechFontFamily
 
 @Composable
 fun HomeScreen(
-    onMovieClick: (Movie) -> Unit,
+    onMovieClick: (MovieDetailed) -> Unit,
     onProfileClick: () -> Unit,
     onTabSelected: (CyberTab) -> Unit
 ) {
@@ -130,8 +130,8 @@ fun HomeScreen(
             // Hero Movie Card: NEON SYNTHESIS / NEON HORIZON
             item {
                 HeroMovieCard(
-                    movie = SampleData.heroMovie,
-                    onMovieClick = { onMovieClick(SampleData.heroMovie) }
+                    movieDetailed = SampleData.heroMovieDetailed,
+                    onMovieClick = { onMovieClick(SampleData.heroMovieDetailed) }
                 )
             }
 
@@ -168,14 +168,14 @@ fun HomeScreen(
 
             // Grid of Movies based on mood
             item {
-                val secondaryMovies = SampleData.sampleMovies.drop(1)
+                val secondaryMovies = SampleData.sampleMovieDetaileds.drop(1)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     secondaryMovies.forEach { movie ->
                         MovieGridCard(
-                            movie = movie,
+                            movieDetailed = movie,
                             onMovieClick = { onMovieClick(movie) },
                             modifier = Modifier.weight(1f)
                         )
@@ -188,7 +188,7 @@ fun HomeScreen(
 
 @Composable
 private fun HeroMovieCard(
-    movie: Movie,
+    movieDetailed: MovieDetailed,
     onMovieClick: () -> Unit
 ) {
     CyberGlassCard(
@@ -203,7 +203,7 @@ private fun HeroMovieCard(
                 .background(
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            Color(movie.posterColor),
+                            Color(movieDetailed.posterColor),
                             Color(0xFF04191A),
                             CyberBackground
                         )
@@ -214,7 +214,7 @@ private fun HeroMovieCard(
             Column {
                 // Badge 98% Match
                 CyberBadge(
-                    text = "${movie.matchPercentage}% MOOD MATCH",
+                    text = "${movieDetailed.matchPercentage}% MOOD MATCH",
                     icon = Icons.Default.Mood
                 )
 
@@ -222,7 +222,7 @@ private fun HeroMovieCard(
 
                 // Movie Title
                 Text(
-                    text = movie.title,
+                    text = movieDetailed.title,
                     style = MaterialTheme.typography.displayMedium.copy(
                         fontFamily = TechFontFamily,
                         fontWeight = FontWeight.Bold,
@@ -235,17 +235,17 @@ private fun HeroMovieCard(
 
                 // Genre Tags
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    movie.genres.forEach { genre ->
+                    movieDetailed.genres.forEach { genre ->
                         CyberChip(text = genre)
                     }
-                    CyberChip(text = movie.year)
+                    CyberChip(text = movieDetailed.year)
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
 
                 // Synopsis
                 Text(
-                    text = movie.synopsis,
+                    text = movieDetailed.synopsis,
                     style = MaterialTheme.typography.bodyMedium,
                     color = CyberOnSurfaceVariant,
                     maxLines = 3,
@@ -268,7 +268,7 @@ private fun HeroMovieCard(
 
 @Composable
 private fun MovieGridCard(
-    movie: Movie,
+    movieDetailed: MovieDetailed,
     onMovieClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -282,7 +282,7 @@ private fun MovieGridCard(
                 .background(
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            Color(movie.posterColor),
+                            Color(movieDetailed.posterColor),
                             Color(0xFF031A1B)
                         )
                     )
@@ -315,14 +315,14 @@ private fun MovieGridCard(
                         .align(Alignment.TopEnd)
                         .padding(8.dp)
                 ) {
-                    CyberBadge(text = "${movie.matchPercentage}%")
+                    CyberBadge(text = "${movieDetailed.matchPercentage}%")
                 }
             }
 
             // Card Body
             Column(modifier = Modifier.padding(12.dp)) {
                 Text(
-                    text = movie.title,
+                    text = movieDetailed.title,
                     style = MaterialTheme.typography.headlineSmall.copy(
                         fontFamily = TechFontFamily,
                         fontWeight = FontWeight.Bold,
@@ -336,7 +336,7 @@ private fun MovieGridCard(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
-                    text = movie.synopsis,
+                    text = movieDetailed.synopsis,
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 11.sp),
                     color = CyberOnSurfaceVariant,
                     maxLines = 2,
@@ -351,7 +351,7 @@ private fun MovieGridCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = movie.duration,
+                        text = movieDetailed.duration,
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontFamily = TechFontFamily,
                             fontWeight = FontWeight.Bold

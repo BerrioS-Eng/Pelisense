@@ -106,10 +106,10 @@ fun PelisenseNavHost(
             arguments = listOf(navArgument("movieId") { type = NavType.StringType })
         ) { backStackEntry ->
             val movieId = backStackEntry.arguments?.getString("movieId")
-            val movie = SampleData.sampleMovies.find { it.id == movieId } ?: SampleData.heroMovie
+            val movie = SampleData.sampleMovieDetaileds.find { it.id == movieId } ?: SampleData.heroMovieDetailed
 
             MovieDetailsScreen(
-                movie = movie,
+                movieDetailed = movie,
                 onBackClick = { navController.popBackStack() },
                 onProfileClick = { navController.navigate(PelisenseRoutes.PROFILE) }
             )
