@@ -1,8 +1,8 @@
 package com.project.pelisense.network.movies
 
 import com.project.pelisense.BuildConfig
+import com.project.pelisense.network.movies.dto.MovieDetailedDto
 import com.project.pelisense.network.movies.dto.MovieGenreDto
-import com.project.pelisense.network.movies.dto.MovieResponseDto
 import com.project.pelisense.network.movies.dto.MoviesPageDto
 import retrofit2.http.GET
 import retrofit2.http.Headers
@@ -28,7 +28,7 @@ interface MoviesApi {
     suspend fun getMovie(
         @Path("id") movieId: Int,
         @Query("language") language: String = "es-Mx"
-    ): MovieResponseDto
+    ): MovieDetailedDto
 
     @GET("genre/movie/list")
     @Headers("Authorization: Bearer ${BuildConfig.AUTHENTICATION_TOKEN}")
