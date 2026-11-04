@@ -1,14 +1,8 @@
 package com.project.pelisense.domain.data
 
 import com.project.pelisense.domain.data.movies.MovieDetailed
-
-data class CastMember(
-    val name: String,
-    val role: String,
-    val imageUrl: String? = null
-)
-
-
+import com.project.pelisense.domain.data.movies.MoviePreview
+import java.time.LocalDate
 
 data class UserProfile(
     val name: String = "Alex Cypher",
@@ -26,79 +20,116 @@ object SampleData {
     val sampleUser = UserProfile()
 
     val heroMovieDetailed = MovieDetailed(
-        id = "neon_horizon",
+        id = 101,
         title = "NEON HORIZON",
-        year = "2042",
-        duration = "2H 15M",
-        rating = "8.7",
-        mpaaRating = "R",
+        tagline = "The future is a memory waiting to be overwritten.",
+        overview = "In a sprawling metropolis where synthetic memories are traded on the black market, a disillusioned memory extraction specialist discovers a hidden code within a high-profile client's mind.",
+        releaseDate = "2042-11-15",
+        runtime = 135,
+        budget = 120000000,
+        revenue = 485320000,
+        voteAverage = 8.7,
+        voteCount = 2450,
+        posterPath = "/neon_horizon_poster.jpg",
+        backdropPath = "/neon_horizon_backdrop.jpg",
         genres = listOf("SCI-FI", "THRILLER"),
-        matchPercentage = 98,
-        synopsis = "In a sprawling metropolis where synthetic memories are traded on the black market, a disillusioned memory extraction specialist discovers a hidden code within a high-profile client's mind. This code holds the key to a reality-altering network. Hunted by corporate mercenaries and digital specters, she must navigate the neon-lit underworld to decode the truth before her own memories are overwritten.",
-        director = "Silas Vance",
-        budget = "$120,000,000",
-        globalRevenue = "$485,320,000",
-        cast = listOf(
-            CastMember("ELARA VANCE", "Protagonist"),
-            CastMember("KADEN SYL", "Infiltrator"),
-            CastMember("NOVA TRENT", "Archivist")
-        ),
-        posterColor = 0xFF0D282B,
-        isSaved = true
+        productionCompanies = listOf("Cyberpunk Studios", "Neon Vision Labs"),
+        spokenLanguages = listOf("Spanish", "English")
     )
 
     val sampleMovieDetaileds = listOf(
         heroMovieDetailed,
         MovieDetailed(
-            id = "silent_echoes",
+            id = 102,
             title = "SILENT ECHOES",
-            year = "2024",
-            duration = "2H 14M",
-            rating = "4.8",
-            mpaaRating = "PG-13",
+            tagline = "Listen closely to the void.",
+            overview = "A deep space mission encounters an unexpected signal from the abyss, unravelling cosmic mysteries.",
+            releaseDate = "2024-05-20",
+            runtime = 134,
+            budget = 85000000,
+            revenue = 310000000,
+            voteAverage = 8.5,
+            voteCount = 1890,
+            posterPath = "/silent_echoes.jpg",
+            backdropPath = "/silent_echoes_bg.jpg",
             genres = listOf("SCI-FI", "THRILLER"),
-            matchPercentage = 85,
-            synopsis = "A deep space mission encounters an unexpected signal from the abyss, unravelling cosmic mysteries.",
-            director = "Elena Rostova",
-            budget = "$85,000,000",
-            globalRevenue = "$310,000,000",
-            cast = listOf(CastMember("Kaelen Voss", "Captain")),
-            posterColor = 0xFF0A2229,
-            isSaved = true
+            productionCompanies = listOf("Abyss Productions"),
+            spokenLanguages = listOf("English")
         ),
         MovieDetailed(
-            id = "optic_mirror",
+            id = 103,
             title = "OPTIC MIRROR",
-            year = "2040",
-            duration = "1H 58M",
-            rating = "4.6",
-            mpaaRating = "R",
+            tagline = "Perception is the ultimate weapon.",
+            overview = "Visual hacking becomes the new frontier of corporate espionage, as perception itself is hacked.",
+            releaseDate = "2040-08-12",
+            runtime = 118,
+            budget = 65000000,
+            revenue = 220000000,
+            voteAverage = 9.2,
+            voteCount = 3120,
+            posterPath = "/optic_mirror.jpg",
+            backdropPath = "/optic_mirror_bg.jpg",
             genres = listOf("THRILLER", "CYBERPUNK"),
-            matchPercentage = 92,
-            synopsis = "Visual hacking becomes the new frontier of corporate espionage, as perception itself is hacked.",
-            director = "Marcus Vance",
-            budget = "$65,000,000",
-            globalRevenue = "$220,000,000",
-            cast = listOf(CastMember("Aria Chen", "Hacker")),
-            posterColor = 0xFF142B28,
-            isSaved = false
+            productionCompanies = listOf("Optic Labs"),
+            spokenLanguages = listOf("English", "Japanese")
         ),
         MovieDetailed(
-            id = "ascension",
+            id = 104,
             title = "ASCENSION",
-            year = "2024",
-            duration = "2H 05M",
-            rating = "4.5",
-            mpaaRating = "PG-13",
+            tagline = "Rise above the deep.",
+            overview = "Uncovering secrets at the bottom of the oceanic trench in a high-tech underwater facility.",
+            releaseDate = "2024-01-30",
+            runtime = 125,
+            budget = 110000000,
+            revenue = 400000000,
+            voteAverage = 7.8,
+            voteCount = 1420,
+            posterPath = "/ascension.jpg",
+            backdropPath = "/ascension_bg.jpg",
             genres = listOf("ACTION", "CYBERPUNK"),
-            matchPercentage = 78,
-            synopsis = "Uncovering secrets at the bottom of the oceanic trench in a high-tech underwater facility.",
-            director = "Dorian Gray",
-            budget = "$110,000,000",
-            globalRevenue = "$400,000,000",
-            cast = listOf(CastMember("Jax Mercer", "Commander")),
-            posterColor = 0xFF081C24,
-            isSaved = true
+            productionCompanies = listOf("Oceanic Deep Media"),
+            spokenLanguages = listOf("English", "Spanish")
+        )
+    )
+
+    val heroMoviePreview = MoviePreview(
+        id = 101,
+        title = "NEON HORIZON",
+        overview = "In a sprawling metropolis where synthetic memories are traded on the black market...",
+        genreIds = listOf("SCI-FI", "THRILLER"),
+        posterPath = "/neon_horizon_poster.jpg",
+        date = LocalDate.of(2042, 11, 15),
+        voteAverage = 8.7
+    )
+
+    val sampleMoviePreviews = listOf(
+        heroMoviePreview,
+        MoviePreview(
+            id = 102,
+            title = "SILENT ECHOES",
+            overview = "A deep space mission encounters an unexpected signal from the abyss...",
+            genreIds = listOf("SCI-FI", "THRILLER"),
+            posterPath = "/silent_echoes.jpg",
+            date = LocalDate.of(2024, 5, 20),
+            voteAverage = 8.5
+        ),
+        MoviePreview(
+            id = 103,
+            title = "OPTIC MIRROR",
+            overview = "Visual hacking becomes the new frontier of corporate espionage...",
+            genreIds = listOf("THRILLER", "CYBERPUNK"),
+            posterPath = "/optic_mirror.jpg",
+            date = LocalDate.of(2040, 8, 12),
+            voteAverage = 9.2
+        ),
+        MoviePreview(
+            id = 104,
+            title = "ASCENSION",
+            overview = "Uncovering secrets at the bottom of the oceanic trench...",
+            genreIds = listOf("ACTION", "CYBERPUNK"),
+            posterPath = "/ascension.jpg",
+            date = LocalDate.of(2024, 1, 30),
+            voteAverage = 7.8
         )
     )
 

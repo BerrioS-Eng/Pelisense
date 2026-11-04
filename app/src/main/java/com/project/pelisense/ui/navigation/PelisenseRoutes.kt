@@ -9,5 +9,6 @@ object PelisenseRoutes {
     const val PROFILE = "profile"
     const val MY_LIST = "my_list"
 
+    fun detailsRoute(movieId: Int) = "details/$movieId"
     fun detailsRoute(movieId: String) = "details/$movieId"
 }

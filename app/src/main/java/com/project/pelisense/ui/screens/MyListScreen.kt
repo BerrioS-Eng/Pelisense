@@ -60,7 +60,7 @@ fun MyListScreen(
     onTabSelected: (CyberTab) -> Unit,
     onBackClick: () -> Unit
 ) {
-    val savedMovies = SampleData.sampleMovieDetaileds.filter { it.isSaved }
+    val savedMovies = SampleData.sampleMovieDetaileds
 
     Scaffold(
         topBar = {
@@ -167,7 +167,7 @@ private fun SavedMovieCard(
                 modifier = Modifier
                     .width(120.dp)
                     .fillMaxSize()
-                    .background(Color(movieDetailed.posterColor))
+                    .background(Color(0xFF0C2F30))
             ) {
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     drawPath(
@@ -184,7 +184,7 @@ private fun SavedMovieCard(
                 // Rating Badge top left
                 Box(modifier = Modifier.padding(8.dp)) {
                     CyberBadge(
-                        text = "⭐ ${movieDetailed.rating}",
+                        text = "⭐ ${movieDetailed.ratingFormatted}",
                         icon = Icons.Default.Star
                     )
                 }

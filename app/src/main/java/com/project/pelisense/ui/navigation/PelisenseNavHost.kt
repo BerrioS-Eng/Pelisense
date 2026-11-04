@@ -105,7 +105,7 @@ fun PelisenseNavHost(
             route = PelisenseRoutes.DETAILS,
             arguments = listOf(navArgument("movieId") { type = NavType.StringType })
         ) { backStackEntry ->
-            val movieId = backStackEntry.arguments?.getString("movieId")
+            val movieId = backStackEntry.arguments?.getString("movieId")?.toIntOrNull()
             val movie = SampleData.sampleMovieDetaileds.find { it.id == movieId } ?: SampleData.heroMovieDetailed
 
             MovieDetailsScreen(

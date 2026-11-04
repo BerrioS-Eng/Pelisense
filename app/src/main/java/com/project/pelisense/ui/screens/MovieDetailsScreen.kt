@@ -98,7 +98,7 @@ fun MovieDetailsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(340.dp)
-                        .background(Color(movieDetailed.posterColor))
+                        .background(Color(0xFF0D282B))
                 ) {
                     // Futuristic Background Pattern
                     Canvas(modifier = Modifier.fillMaxSize()) {
@@ -151,8 +151,8 @@ fun MovieDetailsScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             CyberBadge(text = movieDetailed.year)
                             CyberBadge(text = movieDetailed.duration)
-                            CyberBadge(text = movieDetailed.mpaaRating)
-                            CyberBadge(text = "⭐ ${movieDetailed.rating}", icon = Icons.Default.Star)
+                            CyberBadge(text = "⭐ ${movieDetailed.ratingFormatted}", icon = Icons.Default.Star)
+                            CyberBadge(text = "${movieDetailed.voteCount} VOTES")
                         }
 
                         Spacer(modifier = Modifier.height(20.dp))
@@ -194,10 +194,21 @@ fun MovieDetailsScreen(
                                 )
                             }
 
+                            if (movieDetailed.tagline.isNotBlank()) {
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Text(
+                                    text = "\"${movieDetailed.tagline}\"",
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
+                                    ),
+                                    color = CyberPrimary
+                                )
+                            }
+
                             Spacer(modifier = Modifier.height(12.dp))
 
                             Text(
-                                text = movieDetailed.synopsis,
+                                text = movieDetailed.overview,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = CyberOnSurfaceVariant
                             )
@@ -206,68 +217,70 @@ fun MovieDetailsScreen(
                 }
             }
 
-            // SECTION 2: Lead Cast
-            item {
-                Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)) {
-                    CyberGlassCard(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = ChamferedShape(topRightCut = 16.dp, bottomLeftCut = 16.dp)
-                    ) {
-                        Column(modifier = Modifier.padding(20.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    imageVector = Icons.Default.Person,
-                                    contentDescription = null,
-                                    tint = CyberPrimary,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                    text = "Lead Cast",
-                                    style = MaterialTheme.typography.headlineMedium.copy(
-                                        fontFamily = TechFontFamily,
-                                        fontWeight = FontWeight.Bold
-                                    ),
-                                    color = CyberPrimaryBright
-                                )
-                            }
+            // SECTION 2: Production Companies
+            if (movieDetailed.productionCompanies.isNotEmpty()) {
+                item {
+                    Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)) {
+                        CyberGlassCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = ChamferedShape(topRightCut = 16.dp, bottomLeftCut = 16.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(20.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(
+                                        imageVector = Icons.Default.Person,
+                                        contentDescription = null,
+                                        tint = CyberPrimary,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(
+                                        text = "Production Companies",
+                                        style = MaterialTheme.typography.headlineMedium.copy(
+                                            fontFamily = TechFontFamily,
+                                            fontWeight = FontWeight.Bold
+                                        ),
+                                        color = CyberPrimaryBright
+                                    )
+                                }
 
-                            Spacer(modifier = Modifier.height(16.dp))
+                                Spacer(modifier = Modifier.height(16.dp))
 
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(16.dp)
-                            ) {
-                                movieDetailed.cast.forEach { castMember ->
-                                    Column(
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                        modifier = Modifier.weight(1f)
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(64.dp)
-                                                .clip(CircleShape)
-                                                .background(Color(0xFF0C2F30))
-                                                .border(1.dp, CyberPrimary, CircleShape),
-                                            contentAlignment = Alignment.Center
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                                ) {
+                                    movieDetailed.productionCompanies.forEach { company ->
+                                        Column(
+                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                            modifier = Modifier.weight(1f)
                                         ) {
-                                            Icon(
-                                                imageVector = Icons.Default.Person,
-                                                contentDescription = null,
-                                                tint = CyberPrimary,
-                                                modifier = Modifier.size(32.dp)
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(64.dp)
+                                                    .clip(CircleShape)
+                                                    .background(Color(0xFF0C2F30))
+                                                    .border(1.dp, CyberPrimary, CircleShape),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Default.Person,
+                                                    contentDescription = null,
+                                                    tint = CyberPrimary,
+                                                    modifier = Modifier.size(32.dp)
+                                                )
+                                            }
+                                            Spacer(modifier = Modifier.height(8.dp))
+                                            Text(
+                                                text = company,
+                                                style = MaterialTheme.typography.labelSmall.copy(
+                                                    fontFamily = TechFontFamily,
+                                                    fontWeight = FontWeight.Bold,
+                                                    fontSize = 11.sp
+                                                ),
+                                                color = CyberOnSurface
                                             )
                                         }
-                                        Spacer(modifier = Modifier.height(8.dp))
-                                        Text(
-                                            text = castMember.name,
-                                            style = MaterialTheme.typography.labelSmall.copy(
-                                                fontFamily = TechFontFamily,
-                                                fontWeight = FontWeight.Bold,
-                                                fontSize = 11.sp
-                                            ),
-                                            color = CyberOnSurface
-                                        )
                                     }
                                 }
                             }
@@ -323,13 +336,13 @@ fun MovieDetailsScreen(
 
                             Spacer(modifier = Modifier.height(16.dp))
 
-                            DetailRow(label = "DIRECTOR", value = movieDetailed.director)
+                            DetailRow(label = "GENRES", value = movieDetailed.genres.ifEmpty { listOf("N/A") }.joinToString(" • "))
                             Spacer(modifier = Modifier.height(12.dp))
-                            DetailRow(label = "GENRE", value = movieDetailed.genres.joinToString(" • "))
+                            DetailRow(label = "LANGUAGES", value = movieDetailed.spokenLanguages.ifEmpty { listOf("N/A") }.joinToString(" • "))
                             Spacer(modifier = Modifier.height(12.dp))
-                            DetailRow(label = "BUDGET", value = movieDetailed.budget)
+                            DetailRow(label = "BUDGET", value = movieDetailed.formattedBudget)
                             Spacer(modifier = Modifier.height(12.dp))
-                            DetailRow(label = "GLOBAL REVENUE", value = movieDetailed.globalRevenue)
+                            DetailRow(label = "GLOBAL REVENUE", value = movieDetailed.formattedRevenue)
                         }
                     }
                 }

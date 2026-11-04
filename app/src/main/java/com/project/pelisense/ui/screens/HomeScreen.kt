@@ -203,7 +203,7 @@ private fun HeroMovieCard(
                 .background(
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            Color(movieDetailed.posterColor),
+                            Color(0xFF0D282B),
                             Color(0xFF04191A),
                             CyberBackground
                         )
@@ -243,9 +243,9 @@ private fun HeroMovieCard(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // Synopsis
+                // Overview
                 Text(
-                    text = movieDetailed.synopsis,
+                    text = movieDetailed.overview,
                     style = MaterialTheme.typography.bodyMedium,
                     color = CyberOnSurfaceVariant,
                     maxLines = 3,
@@ -282,7 +282,7 @@ private fun MovieGridCard(
                 .background(
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            Color(movieDetailed.posterColor),
+                            Color(0xFF0D282B),
                             Color(0xFF031A1B)
                         )
                     )
@@ -336,7 +336,7 @@ private fun MovieGridCard(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
-                    text = movieDetailed.synopsis,
+                    text = movieDetailed.overview,
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 11.sp),
                     color = CyberOnSurfaceVariant,
                     maxLines = 2,
