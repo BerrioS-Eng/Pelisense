@@ -2,7 +2,7 @@ package com.project.pelisense.network.movies
 
 import com.project.pelisense.BuildConfig
 import com.project.pelisense.network.movies.dto.MovieDetailedDto
-import com.project.pelisense.network.movies.dto.MovieGenreDto
+import com.project.pelisense.network.movies.dto.MovieGenresResponseDto
 import com.project.pelisense.network.movies.dto.MoviesPageDto
 import retrofit2.http.GET
 import retrofit2.http.Headers
@@ -34,5 +34,5 @@ interface MoviesApi {
     @Headers("Authorization: Bearer ${BuildConfig.AUTHENTICATION_TOKEN}")
     suspend fun getMovieGenres(
         @Query("language") language: String = "es"
-    ): List<MovieGenreDto>
+    ): MovieGenresResponseDto
 }

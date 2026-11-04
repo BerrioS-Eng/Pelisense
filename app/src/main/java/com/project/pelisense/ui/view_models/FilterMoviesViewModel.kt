@@ -4,12 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.project.pelisense.ui.ui_states.FilterMoviesUIState
 import com.project.pelisense.usecases.movies.FilterMoviesUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+@HiltViewModel
 class FilterMoviesViewModel @Inject constructor(
   private val filterMoviesUseCase: FilterMoviesUseCase
 ) : ViewModel() {

@@ -9,6 +9,7 @@ import com.project.pelisense.domain.data.movies.MoviesFilterData
 import com.project.pelisense.network.movies.dto.MovieDetailedDto
 import com.project.pelisense.network.movies.dto.MovieResponseDto
 import kotlinx.coroutines.runBlocking
+import java.time.LocalDate
 import javax.inject.Inject
 
 class MovieRepositoryAdapter @Inject constructor(private val moviesApi: MoviesApi) : MoviesPort {
@@ -49,10 +50,13 @@ class MovieRepositoryAdapter @Inject constructor(private val moviesApi: MoviesAp
         title = it.title,
         overview = it.overview,
         genreIds = genres.filter { genre -> it.genreIds.contains(genre.key.toInt()) }.values.toList(),
-        posterPath = it.posterPath,
-        date = it.date,
+        posterPath = it.posterPath ?: "",
+        date = it.releaseDate.toLocalDateOrNull(),
         voteAverage = it.voteAverage,
     )
+
+    private fun String.toLocalDateOrNull(): LocalDate? =
+        takeIf { it.isNotBlank() }?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
 
 
     override suspend fun getMovie(movieId: Int): MovieDetailed {
@@ -95,8 +99,8 @@ class MovieRepositoryAdapter @Inject constructor(private val moviesApi: MoviesAp
 
     private suspend fun loadMoviesGenres() {
         val result = runCatching {
-            val genres = moviesApi.getMovieGenres()
-            genres.associate { it.id.toString() to it.name }
+            val response = moviesApi.getMovieGenres()
+            response.genres.associate { it.id.toString() to it.name }
         }
         result.onSuccess {
             genres = it
