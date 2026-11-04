@@ -99,7 +99,8 @@ object SampleData {
         genreIds = listOf("SCI-FI", "THRILLER"),
         posterPath = "/neon_horizon_poster.jpg",
         date = LocalDate.of(2042, 11, 15),
-        voteAverage = 8.7
+        voteAverage = 8.7,
+        runtime = 135
     )
 
     val sampleMoviePreviews = listOf(
@@ -111,7 +112,8 @@ object SampleData {
             genreIds = listOf("SCI-FI", "THRILLER"),
             posterPath = "/silent_echoes.jpg",
             date = LocalDate.of(2024, 5, 20),
-            voteAverage = 8.5
+            voteAverage = 8.5,
+            runtime = 134
         ),
         MoviePreview(
             id = 103,
@@ -120,7 +122,8 @@ object SampleData {
             genreIds = listOf("THRILLER", "CYBERPUNK"),
             posterPath = "/optic_mirror.jpg",
             date = LocalDate.of(2040, 8, 12),
-            voteAverage = 9.2
+            voteAverage = 9.2,
+            runtime = 118
         ),
         MoviePreview(
             id = 104,
@@ -129,7 +132,8 @@ object SampleData {
             genreIds = listOf("ACTION", "CYBERPUNK"),
             posterPath = "/ascension.jpg",
             date = LocalDate.of(2024, 1, 30),
-            voteAverage = 7.8
+            voteAverage = 7.8,
+            runtime = 125
         )
     )
 
