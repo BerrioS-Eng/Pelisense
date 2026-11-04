@@ -39,6 +39,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.tooling.preview.Preview
+import com.project.pelisense.domain.data.SampleData
 import com.project.pelisense.domain.data.movies.MovieDetailed
 import com.project.pelisense.ui.components.CyberBadge
 import com.project.pelisense.ui.components.CyberButton
@@ -51,6 +53,7 @@ import com.project.pelisense.ui.theme.CyberOnSurface
 import com.project.pelisense.ui.theme.CyberOnSurfaceVariant
 import com.project.pelisense.ui.theme.CyberPrimary
 import com.project.pelisense.ui.theme.CyberPrimaryBright
+import com.project.pelisense.ui.theme.PelisenseTheme
 import com.project.pelisense.ui.theme.TechFontFamily
 
 @Composable
@@ -373,6 +376,18 @@ private fun DetailRow(label: String, value: String) {
                 fontWeight = FontWeight.Medium
             ),
             color = CyberPrimaryBright
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun MovieDetailsScreenPreview() {
+    PelisenseTheme {
+        MovieDetailsScreen(
+            movieDetailed = SampleData.heroMovieDetailed,
+            onBackClick = {},
+            onProfileClick = {}
         )
     }
 }
