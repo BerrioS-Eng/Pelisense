@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -53,6 +55,7 @@ import com.project.pelisense.ui.components.CyberTopBar
 import com.project.pelisense.ui.components.filter_movies.HeroMovieCard
 import com.project.pelisense.ui.components.filter_movies.HomeScreenLoadingSkeleton
 import com.project.pelisense.ui.components.filter_movies.MovieGridCard
+import com.project.pelisense.ui.components.filter_movies.NoMoviesFoundContent
 import com.project.pelisense.ui.theme.ChamferedShape
 import com.project.pelisense.ui.theme.CyberBackground
 import com.project.pelisense.ui.theme.CyberOnSurface
@@ -108,12 +111,12 @@ fun HomeScreen(
         HomeScreenLoadingSkeleton(innerPadding)
       }
 
-      state.movies?.results != null -> {
+      state.movies?.results?.isNotEmpty() == true -> {
         MoviesContent(innerPadding, state.movies.results, onMovieClick)
       }
 
       else -> {
-        HomeScreenLoadingSkeleton(innerPadding)
+        NoMoviesFoundContent(innerPadding = innerPadding)
       }
     }
   }
@@ -197,19 +200,28 @@ private fun MoviesContent(
       }
     }
 
-    // Grid of Movies based on mood
-    val secondaryMovies = movies.subList(1, movies.size)
-    item {
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
-      ) {
-        secondaryMovies.forEach { movie ->
-          MovieGridCard(
-            moviePreview = movie,
-            onMovieClick = { onMovieClick(movie) },
-            modifier = Modifier.weight(1f)
-          )
+    // 2-Column Vertical Grid of Movies based on mood
+    if (movies.size > 1) {
+      val secondaryMovies = movies.subList(1, movies.size)
+      val moviePairs = secondaryMovies.chunked(2)
+
+      moviePairs.forEach { pair ->
+        item {
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
+          ) {
+            pair.forEach { movie ->
+              MovieGridCard(
+                moviePreview = movie,
+                onMovieClick = { onMovieClick(movie) },
+                modifier = Modifier.weight(1f)
+              )
+            }
+            if (pair.size == 1) {
+              Spacer(modifier = Modifier.weight(1f))
+            }
+          }
         }
       }
     }
@@ -246,6 +258,19 @@ fun HomeScreenLoadingPreview() {
       onProfileClick = {},
       onTabSelected = {},
       state = FilterMoviesUIState(isLoading = true)
+    )
+  }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun HomeScreenEmptyPreview() {
+  PelisenseTheme {
+    HomeScreen(
+      onMovieClick = {},
+      onProfileClick = {},
+      onTabSelected = {},
+      state = FilterMoviesUIState(movies = MoviePage(1, 0, 0, emptyList()))
     )
   }
 }

@@ -33,10 +33,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.project.pelisense.domain.data.movies.MovieDetailed
 import com.project.pelisense.domain.data.SampleData
 import com.project.pelisense.ui.components.CyberBadge
@@ -169,16 +171,25 @@ private fun SavedMovieCard(
                     .fillMaxSize()
                     .background(Color(0xFF0C2F30))
             ) {
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    drawPath(
-                        path = Path().apply {
-                            moveTo(0f, size.height * 0.3f)
-                            lineTo(size.width, size.height)
-                            lineTo(0f, size.height)
-                            close()
-                        },
-                        color = Color(0x3346E5E5)
+                if (movieDetailed.fullPosterUrl.isNotBlank()) {
+                    AsyncImage(
+                        model = movieDetailed.fullPosterUrl,
+                        contentDescription = movieDetailed.title,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
                     )
+                } else {
+                    Canvas(modifier = Modifier.fillMaxSize()) {
+                        drawPath(
+                            path = Path().apply {
+                                moveTo(0f, size.height * 0.3f)
+                                lineTo(size.width, size.height)
+                                lineTo(0f, size.height)
+                                close()
+                            },
+                            color = Color(0x3346E5E5)
+                        )
+                    }
                 }
 
                 // Rating Badge top left

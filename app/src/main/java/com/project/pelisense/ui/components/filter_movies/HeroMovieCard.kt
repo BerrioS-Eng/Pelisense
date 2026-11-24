@@ -24,10 +24,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.project.pelisense.domain.data.movies.MoviePreview
 import com.project.pelisense.ui.components.CyberChip
 import com.project.pelisense.ui.components.CyberGlassCard
@@ -63,12 +65,33 @@ fun HeroMovieCard(
             )
           )
         )
-        .padding(20.dp)
     ) {
-      Column {
+      if (moviePreview.fullPosterUrl.isNotBlank()) {
+        AsyncImage(
+          model = moviePreview.fullPosterUrl,
+          contentDescription = moviePreview.title,
+          contentScale = ContentScale.Crop,
+          modifier = Modifier.matchParentSize()
+        )
+      }
+      Box(
+        modifier = Modifier
+          .fillMaxWidth()
+          .background(
+            brush = Brush.verticalGradient(
+              colors = listOf(
+                Color(0xCC04191A),
+                Color(0xF204191A),
+                CyberBackground
+              )
+            )
+          )
+          .padding(20.dp)
+      ) {
+        Column {
 
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(100.dp))
 
         // Movie Title
         Text(
@@ -135,4 +158,5 @@ fun HeroMovieCard(
       }
     }
   }
+}
 }

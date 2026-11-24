@@ -36,10 +36,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.tooling.preview.Preview
+import coil.compose.AsyncImage
 import com.project.pelisense.domain.data.SampleData
 import com.project.pelisense.domain.data.movies.MovieDetailed
 import com.project.pelisense.ui.components.CyberBadge
@@ -103,18 +105,28 @@ fun MovieDetailsScreen(
                         .height(340.dp)
                         .background(Color(0xFF0D282B))
                 ) {
-                    // Futuristic Background Pattern
-                    Canvas(modifier = Modifier.fillMaxSize()) {
-                        drawPath(
-                            path = Path().apply {
-                                moveTo(0f, 0f)
-                                lineTo(size.width, size.height * 0.7f)
-                                lineTo(size.width, size.height)
-                                lineTo(0f, size.height)
-                                close()
-                            },
-                            color = Color(0x33003737)
+                    val imageUrl = movieDetailed.fullBackdropUrl.ifBlank { movieDetailed.fullPosterUrl }
+                    if (imageUrl.isNotBlank()) {
+                        AsyncImage(
+                            model = imageUrl,
+                            contentDescription = movieDetailed.title,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize()
                         )
+                    } else {
+                        // Futuristic Background Pattern
+                        Canvas(modifier = Modifier.fillMaxSize()) {
+                            drawPath(
+                                path = Path().apply {
+                                    moveTo(0f, 0f)
+                                    lineTo(size.width, size.height * 0.7f)
+                                    lineTo(size.width, size.height)
+                                    lineTo(0f, size.height)
+                                    close()
+                                },
+                                color = Color(0x33003737)
+                            )
+                        }
                     }
 
                     // Gradient Overlay to dark
@@ -124,8 +136,8 @@ fun MovieDetailsScreen(
                             .background(
                                 brush = Brush.verticalGradient(
                                     colors = listOf(
-                                        Color.Transparent,
-                                        Color(0x88021616),
+                                        Color(0x33021616),
+                                        Color(0xBB021616),
                                         CyberBackground
                                     )
                                 )

@@ -92,6 +92,9 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
 
 
+    // coil image loading
+    implementation(libs.coil.compose)
+
     // retrofit
 
     implementation(libs.retrofit)

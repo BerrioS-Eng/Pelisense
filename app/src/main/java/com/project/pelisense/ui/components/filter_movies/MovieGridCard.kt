@@ -27,11 +27,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.project.pelisense.domain.data.movies.MoviePreview
 import com.project.pelisense.ui.components.CyberGlassCard
 import com.project.pelisense.ui.theme.ChamferedShape
@@ -64,28 +65,21 @@ fun MovieGridCard(
           )
         )
     ) {
-      // Poster Placeholder with Badge
+      // Poster Image
       Box(
         modifier = Modifier
           .fillMaxWidth()
           .aspectRatio(0.75f)
           .background(Color(0xFF072124))
       ) {
-        // Cyberpunk Poster Pattern Canvas
-        Canvas(modifier = Modifier.fillMaxSize()) {
-          drawPath(
-            path = Path().apply {
-              moveTo(size.width * 0.2f, size.height)
-              lineTo(size.width * 0.8f, 0f)
-              lineTo(size.width, 0f)
-              lineTo(size.width * 0.4f, size.height)
-              close()
-            },
-            color = Color(0x3346E5E5)
+        if (moviePreview.fullPosterUrl.isNotBlank()) {
+          AsyncImage(
+            model = moviePreview.fullPosterUrl,
+            contentDescription = moviePreview.title,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
           )
         }
-
-
       }
 
       // Card Body
