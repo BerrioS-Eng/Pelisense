@@ -1,5 +1,8 @@
 package com.project.pelisense.domain.data.movies
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class MoviesFilterData(
   val genres: List<Int>? = null,
   val releaseFrom: String? = null,

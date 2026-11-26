@@ -14,4 +14,5 @@ sealed interface QuestionnaireEvent {
     data class ChangeToImproveMood(val toImproveMood: Boolean) : QuestionnaireEvent
     data class ChangeForThinking(val forThinking: Boolean) : QuestionnaireEvent
 
+    object Submit: QuestionnaireEvent
 }

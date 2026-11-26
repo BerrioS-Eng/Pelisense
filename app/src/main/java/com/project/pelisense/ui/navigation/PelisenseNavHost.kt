@@ -12,6 +12,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.project.pelisense.domain.data.SampleData
 import com.project.pelisense.ui.components.CyberTab
+import com.project.pelisense.ui.events.QuestionnaireEvent
 import com.project.pelisense.ui.screens.HomeScreen
 import com.project.pelisense.ui.screens.MovieDetailsScreen
 import com.project.pelisense.ui.screens.MyListScreen
