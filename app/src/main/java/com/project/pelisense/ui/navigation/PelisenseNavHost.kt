@@ -11,6 +11,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.project.pelisense.domain.data.SampleData
+import com.project.pelisense.domain.data.movies.MovieDetailed
 import com.project.pelisense.ui.components.CyberTab
 import com.project.pelisense.ui.events.QuestionnaireEvent
 import com.project.pelisense.ui.screens.HomeScreen
@@ -21,6 +22,7 @@ import com.project.pelisense.ui.screens.QuestionnaireScreen
 import com.project.pelisense.ui.screens.SplashScreen
 import com.project.pelisense.ui.screens.WelcomeScreen
 import com.project.pelisense.ui.view_models.FilterMoviesViewModel
+import com.project.pelisense.ui.view_models.MovieDetailedViewModel
 import com.project.pelisense.ui.view_models.ProfileViewModel
 import com.project.pelisense.ui.view_models.QuestionnaireViewModel
 import com.project.pelisense.ui.view_models.SignInViewModel
@@ -86,8 +88,8 @@ fun PelisenseNavHost(
       val state by viewModel.state.collectAsStateWithLifecycle()
 
       HomeScreen(
-        onMovieClick = { movie ->
-          navController.navigate(PelisenseRoutes.detailsRoute(movie.id))
+        onMovieClick = { movieId ->
+          navController.navigate(PelisenseRoutes.detailsRoute(movieId))
         },
         onProfileClick = {
           navController.navigate(PelisenseRoutes.PROFILE)
@@ -109,14 +111,14 @@ fun PelisenseNavHost(
     // MOVIE DETAILS SCREEN
     composable(
       route = PelisenseRoutes.DETAILS,
-      arguments = listOf(navArgument("movieId") { type = NavType.StringType })
+      arguments = listOf(navArgument("movieId") { type = NavType.IntType })
     ) { backStackEntry ->
-      val movieId = backStackEntry.arguments?.getString("movieId")?.toIntOrNull()
-      val movie =
-        SampleData.sampleMovieDetaileds.find { it.id == movieId } ?: SampleData.heroMovieDetailed
+
+      val viewModel: MovieDetailedViewModel = hiltViewModel()
+      val state by viewModel.state.collectAsStateWithLifecycle()
 
       MovieDetailsScreen(
-        movieDetailed = movie,
+        state = state,
         onBackClick = { navController.popBackStack() },
         onProfileClick = { navController.navigate(PelisenseRoutes.PROFILE) }
       )

@@ -68,7 +68,7 @@ import com.project.pelisense.ui.ui_states.FilterMoviesUIState
 
 @Composable
 fun HomeScreen(
-  onMovieClick: (MoviePreview) -> Unit,
+  onMovieClick: (Int) -> Unit,
   onProfileClick: () -> Unit,
   onTabSelected: (CyberTab) -> Unit,
   state: FilterMoviesUIState
@@ -126,7 +126,7 @@ fun HomeScreen(
 private fun MoviesContent(
   innerPadding: PaddingValues,
   movies: List<MoviePreview>,
-  onMovieClick: (MoviePreview) -> Unit
+  onMovieClick: (Int) -> Unit
 ) {
   LazyColumn(
     modifier = Modifier
@@ -165,7 +165,7 @@ private fun MoviesContent(
     item {
       HeroMovieCard(
         moviePreview = movies.first(),
-        onMovieClick = { onMovieClick(movies.first()) }
+        onMovieClick = { onMovieClick(movies.first().id) }
       )
     }
 
@@ -214,7 +214,7 @@ private fun MoviesContent(
             pair.forEach { movie ->
               MovieGridCard(
                 moviePreview = movie,
-                onMovieClick = { onMovieClick(movie) },
+                onMovieClick = { onMovieClick(movie.id) },
                 modifier = Modifier.weight(1f)
               )
             }

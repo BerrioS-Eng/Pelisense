@@ -6,6 +6,7 @@ import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
 import com.google.firebase.ai.type.content
 import com.google.firebase.ai.type.generationConfig
+import com.google.firebase.ai.type.thinkingConfig
 import com.project.pelisense.domain.data.QuestionerResponse
 import com.project.pelisense.domain.data.movies.MoviesFilterData
 import kotlinx.serialization.json.Json
@@ -24,6 +25,7 @@ class FilterGenerator @Inject constructor() {
         responseMimeType = "application/json"
         responseSchema = filterMovieSchema
         temperature = 0.4f
+        thinkingConfig = thinkingConfig { thinkingBudget = 0 }
       }
     )
 

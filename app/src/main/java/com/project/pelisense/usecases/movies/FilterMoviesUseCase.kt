@@ -27,9 +27,9 @@ class FilterMoviesUseCase @Inject constructor(
     filterGenerator.generate(questionerResponse).onSuccess {
       Log.i("FilterMoviesUseCase", "buildMoviesFilterData: $it")
       return it
-    }.runCatching {
-      throw Exception("Error al generar filtros")
+    }.onFailure { error ->
+      Log.e("FilterMoviesUseCase", "buildMoviesFilterData: $error")
     }
-    throw Exception("Error al generar filtros")
+    return MoviesFilterData()
   }
 }
