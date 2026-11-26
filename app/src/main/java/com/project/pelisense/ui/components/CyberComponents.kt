@@ -50,6 +50,7 @@ import com.project.pelisense.ui.theme.CyberChipBg
 import com.project.pelisense.ui.theme.CyberGlassBg
 import com.project.pelisense.ui.theme.CyberGlassBorder
 import com.project.pelisense.ui.theme.CyberOnPrimary
+import com.project.pelisense.ui.theme.CyberOnSurface
 import com.project.pelisense.ui.theme.CyberOutline
 import com.project.pelisense.ui.theme.CyberOutlineVariant
 import com.project.pelisense.ui.theme.CyberPrimary
@@ -67,15 +68,19 @@ fun CyberButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
-    shape: Shape = cyberButtonShape(12.dp)
+    shape: Shape = cyberButtonShape(12.dp),
+    enabled: Boolean = true
 ) {
     Button(
         onClick = onClick,
         modifier = modifier.height(48.dp),
         shape = shape,
+        enabled = enabled,
         colors = ButtonDefaults.buttonColors(
             containerColor = CyberPrimaryBright,
-            contentColor = CyberOnPrimary
+            contentColor = CyberOnPrimary,
+            disabledContainerColor = CyberOutlineVariant,
+            disabledContentColor = CyberOnSurface
         ),
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp)
     ) {
@@ -88,7 +93,7 @@ fun CyberButton(
                     imageVector = icon,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
-                    tint = CyberOnPrimary
+                    tint = if (enabled) CyberOnPrimary else CyberOnSurface
                 )
                 Spacer(modifier = Modifier.width(8.dp))
             }
@@ -98,7 +103,7 @@ fun CyberButton(
                     fontWeight = FontWeight.Bold,
                     fontFamily = TechFontFamily
                 ),
-                color = CyberOnPrimary
+                color = if (enabled) CyberOnPrimary else CyberOnSurface
             )
         }
     }
@@ -113,14 +118,17 @@ fun CyberOutlinedButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
-    shape: Shape = cyberButtonShape(8.dp)
+    shape: Shape = cyberButtonShape(8.dp),
+    enabled: Boolean = true
 ) {
+    val borderColor = if (enabled) CyberPrimary else CyberOutlineVariant
+    val contentColor = if (enabled) CyberPrimary else CyberOnSurface
     Surface(
         modifier = modifier
             .height(44.dp)
             .clip(shape)
-            .border(1.dp, CyberPrimary, shape)
-            .clickable { onClick() },
+            .border(1.dp, borderColor, shape)
+            .then(if (enabled) Modifier.clickable { onClick() } else Modifier),
         color = Color.Transparent
     ) {
         Row(
@@ -133,7 +141,7 @@ fun CyberOutlinedButton(
                     imageVector = icon,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = CyberPrimary
+                    tint = contentColor
                 )
                 Spacer(modifier = Modifier.width(8.dp))
             }
@@ -143,7 +151,7 @@ fun CyberOutlinedButton(
                     fontWeight = FontWeight.Bold,
                     fontFamily = TechFontFamily
                 ),
-                color = CyberPrimary
+                color = contentColor
             )
         }
     }

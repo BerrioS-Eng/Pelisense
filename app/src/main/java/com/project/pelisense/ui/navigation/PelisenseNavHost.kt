@@ -10,10 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.project.pelisense.domain.data.SampleData
-import com.project.pelisense.domain.data.movies.MovieDetailed
 import com.project.pelisense.ui.components.CyberTab
-import com.project.pelisense.ui.events.QuestionnaireEvent
 import com.project.pelisense.ui.screens.HomeScreen
 import com.project.pelisense.ui.screens.MovieDetailsScreen
 import com.project.pelisense.ui.screens.MyListScreen
@@ -104,7 +101,9 @@ fun PelisenseNavHost(
             CyberTab.PROFILE -> navController.navigate(PelisenseRoutes.PROFILE)
           }
         },
-        state = state
+        state = state,
+        onNextPage = { viewModel.nextPage() },
+        onPreviousPage = { viewModel.previousPage() }
       )
     }
 

@@ -5,11 +5,11 @@ import androidx.lifecycle.viewModelScope
 import com.project.pelisense.ui.ui_states.FilterMoviesUIState
 import com.project.pelisense.usecases.movies.FilterMoviesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
-import jakarta.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @HiltViewModel
 class FilterMoviesViewModel @Inject constructor(
@@ -17,24 +17,43 @@ class FilterMoviesViewModel @Inject constructor(
 ) : ViewModel() {
 
   private val _state = MutableStateFlow(FilterMoviesUIState())
-  val state = _state.asStateFlow();
+  val state = _state.asStateFlow()
 
   init {
-    retrieveMovies()
+    retrieveMovies(page = 1)
   }
 
-
-  fun retrieveMovies() {
+  fun retrieveMovies(page: Int) {
     viewModelScope.launch {
-      _state.update { it.copy(isLoading = true) }
+      _state.update { it.copy(isLoading = true, errorMessage = null) }
       runCatching {
-        filterMoviesUseCase.execute()
+        filterMoviesUseCase.execute(page = page)
       }.onSuccess { moviesPage ->
-        _state.update { it.copy(movies = moviesPage) }
+        _state.update {
+          it.copy(
+            movies = moviesPage,
+            currentPage = moviesPage.page,
+            totalPages = moviesPage.totalPages
+          )
+        }
       }.onFailure { error ->
         _state.update { it.copy(errorMessage = error.message) }
       }
       _state.update { it.copy(isLoading = false) }
+    }
+  }
+
+  fun nextPage() {
+    val currentState = _state.value
+    if (currentState.currentPage < currentState.totalPages) {
+      retrieveMovies(currentState.currentPage + 1)
+    }
+  }
+
+  fun previousPage() {
+    val currentState = _state.value
+    if (currentState.currentPage > 1) {
+      retrieveMovies(currentState.currentPage - 1)
     }
   }
 }

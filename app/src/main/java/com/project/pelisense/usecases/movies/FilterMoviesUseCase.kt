@@ -8,22 +8,27 @@ import com.project.pelisense.domain.data.movies.MoviesFilterData
 import com.project.pelisense.global_states.QuestionerResponseStore
 import com.project.pelisense.infrasctucture.ia.FilterGenerator
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class FilterMoviesUseCase @Inject constructor(
   private val moviesRepository: MoviesPort,
   private val filterGenerator: FilterGenerator,
   private val questionerResponseStore: QuestionerResponseStore
 ) {
 
-  suspend fun execute(): MoviePage {
-    val filterData = buildMoviesFilterData()
+  private var cachedFilterData: MoviesFilterData? = null
+
+  suspend fun execute(page: Int = 1, forceRefresh: Boolean = false): MoviePage {
+    if (cachedFilterData == null || forceRefresh) {
+      cachedFilterData = buildMoviesFilterData()
+    }
+    val filterData = cachedFilterData!!.copy(page = page)
     return moviesRepository.filterMovies(filterData)
   }
 
   private suspend fun buildMoviesFilterData(): MoviesFilterData {
     val questionerResponse = questionerResponseStore.state.value ?: QuestionerResponse()
-    // if questioner response state  == null
-    // default recommendations
     filterGenerator.generate(questionerResponse).onSuccess {
       Log.i("FilterMoviesUseCase", "buildMoviesFilterData: $it")
       return it
