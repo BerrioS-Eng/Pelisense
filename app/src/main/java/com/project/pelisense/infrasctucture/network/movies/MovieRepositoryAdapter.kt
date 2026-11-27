@@ -1,4 +1,4 @@
-package com.project.pelisense.network.movies
+package com.project.pelisense.infrasctucture.network.movies
 
 import android.util.Log
 import com.project.pelisense.domain.MoviesPort
@@ -6,8 +6,8 @@ import com.project.pelisense.domain.data.movies.MovieDetailed
 import com.project.pelisense.domain.data.movies.MoviePage
 import com.project.pelisense.domain.data.movies.MoviePreview
 import com.project.pelisense.domain.data.movies.MoviesFilterData
-import com.project.pelisense.network.movies.dto.MovieDetailedDto
-import com.project.pelisense.network.movies.dto.MovieResponseDto
+import com.project.pelisense.infrasctucture.network.movies.dto.MovieDetailedDto
+import com.project.pelisense.infrasctucture.network.movies.dto.MovieResponseDto
 import kotlinx.coroutines.runBlocking
 import java.time.LocalDate
 import javax.inject.Inject

@@ -18,6 +18,7 @@ import com.project.pelisense.ui.screens.ProfileScreen
 import com.project.pelisense.ui.screens.QuestionnaireScreen
 import com.project.pelisense.ui.screens.SplashScreen
 import com.project.pelisense.ui.screens.WelcomeScreen
+import com.project.pelisense.ui.view_models.FavoriteMoviesViewModel
 import com.project.pelisense.ui.view_models.FilterMoviesViewModel
 import com.project.pelisense.ui.view_models.MovieDetailedViewModel
 import com.project.pelisense.ui.view_models.ProfileViewModel
@@ -83,6 +84,7 @@ fun PelisenseNavHost(
     composable(PelisenseRoutes.HOME) {
       val viewModel: FilterMoviesViewModel = hiltViewModel()
       val state by viewModel.state.collectAsStateWithLifecycle()
+      val events =  viewModel.events
 
       HomeScreen(
         onMovieClick = { movieId ->
@@ -102,8 +104,10 @@ fun PelisenseNavHost(
           }
         },
         state = state,
+        events = events,
         onNextPage = { viewModel.nextPage() },
-        onPreviousPage = { viewModel.previousPage() }
+        onPreviousPage = { viewModel.previousPage() },
+        onAddToWatchlist = {  viewModel.onAddToWatchlist(it) }
       )
     }
 
@@ -149,7 +153,11 @@ fun PelisenseNavHost(
 
     // MY LIST SCREEN
     composable(PelisenseRoutes.MY_LIST) {
+      val viewModel: FavoriteMoviesViewModel = hiltViewModel()
+      val state by viewModel.state.collectAsStateWithLifecycle()
+
       MyListScreen(
+        state = state,
         onMovieClick = { movie ->
           navController.navigate(PelisenseRoutes.detailsRoute(movie.id))
         },

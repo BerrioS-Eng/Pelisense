@@ -1,7 +1,7 @@
 package com.project.pelisense.di
 
 import com.project.pelisense.BuildConfig
-import com.project.pelisense.network.movies.MoviesApi
+import com.project.pelisense.infrasctucture.network.movies.MoviesApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

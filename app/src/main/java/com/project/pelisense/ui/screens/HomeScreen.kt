@@ -22,8 +22,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,12 +50,16 @@ import com.project.pelisense.ui.components.filter_movies.HeroMovieCard
 import com.project.pelisense.ui.components.filter_movies.HomeScreenLoadingSkeleton
 import com.project.pelisense.ui.components.filter_movies.MovieGridCard
 import com.project.pelisense.ui.components.filter_movies.NoMoviesFoundContent
+import com.project.pelisense.ui.events.FavoriteMoviesEvent
 import com.project.pelisense.ui.theme.CyberBackground
 import com.project.pelisense.ui.theme.CyberPrimary
 import com.project.pelisense.ui.theme.CyberPrimaryBright
 import com.project.pelisense.ui.theme.PelisenseTheme
 import com.project.pelisense.ui.theme.TechFontFamily
 import com.project.pelisense.ui.ui_states.FilterMoviesUIState
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.launch
 
 @Composable
 fun HomeScreen(
@@ -58,10 +67,22 @@ fun HomeScreen(
   onProfileClick: () -> Unit,
   onTabSelected: (CyberTab) -> Unit,
   state: FilterMoviesUIState,
+  events: Flow<FavoriteMoviesEvent>,
   onNextPage: () -> Unit,
-  onPreviousPage: () -> Unit
+  onPreviousPage: () -> Unit,
+  onAddToWatchlist: (Int) -> Unit
 ) {
+  val snackbarHostState = remember { SnackbarHostState() }
+  val coroutineScope = rememberCoroutineScope()
+
+
+  WatchFavoriteMoviesEvent(events, snackbarHostState)
+
+
   Scaffold(
+    snackbarHost = {
+      SnackbarHost(hostState = snackbarHostState)
+    },
     topBar = {
       CyberTopBar(
         title = "PELISENSE",
@@ -107,12 +128,33 @@ fun HomeScreen(
           currentPage = state.currentPage,
           totalPages = state.totalPages,
           onNextPage = onNextPage,
-          onPreviousPage = onPreviousPage
+          onPreviousPage = onPreviousPage,
+          onAddToWatchlist = onAddToWatchlist
         )
       }
 
       else -> {
         NoMoviesFoundContent(innerPadding = innerPadding)
+      }
+    }
+  }
+}
+
+@Composable
+private fun WatchFavoriteMoviesEvent(
+  events: Flow<FavoriteMoviesEvent>,
+  snackbarHostState: SnackbarHostState
+) {
+  LaunchedEffect(events) {
+    events.collect { event ->
+      when (event) {
+        is FavoriteMoviesEvent.OnError -> {
+          snackbarHostState.showSnackbar(event.message)
+        }
+
+        is FavoriteMoviesEvent.OnSuccess -> {
+          snackbarHostState.showSnackbar("Pelicula agregada a la lista de favoritos")
+        }
       }
     }
   }
@@ -126,7 +168,8 @@ private fun MoviesContent(
   currentPage: Int,
   totalPages: Int,
   onNextPage: () -> Unit,
-  onPreviousPage: () -> Unit
+  onPreviousPage: () -> Unit,
+  onAddToWatchlist: (Int) -> Unit,
 ) {
   LazyColumn(
     modifier = Modifier
@@ -165,7 +208,8 @@ private fun MoviesContent(
     item {
       HeroMovieCard(
         moviePreview = movies.first(),
-        onMovieClick = { onMovieClick(movies.first().id) }
+        onMovieClick = { onMovieClick(movies.first().id) },
+        onAddClick = { movies.first().id.let { onAddToWatchlist(it) } }
       )
     }
 
@@ -215,7 +259,8 @@ private fun MoviesContent(
               MovieGridCard(
                 moviePreview = movie,
                 onMovieClick = { onMovieClick(movie.id) },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
+                addToWatchlist = { movie.id.let { onAddToWatchlist(it) } }
               )
             }
             if (pair.size == 1) {
@@ -281,7 +326,8 @@ fun HomeScreenPreview() {
       onTabSelected = {},
       state = FilterMoviesUIState(movies = mockMoviePage, currentPage = 1, totalPages = 5),
       onNextPage = {},
-      onPreviousPage = {}
+      onPreviousPage = {},
+      events = emptyFlow(), onAddToWatchlist = {}
     )
   }
 }
@@ -296,7 +342,9 @@ fun HomeScreenLoadingPreview() {
       onTabSelected = {},
       state = FilterMoviesUIState(isLoading = true),
       onNextPage = {},
-      onPreviousPage = {}
+      onPreviousPage = {}, events = emptyFlow(),
+      onAddToWatchlist = {}
+
     )
   }
 }
@@ -311,7 +359,9 @@ fun HomeScreenEmptyPreview() {
       onTabSelected = {},
       state = FilterMoviesUIState(movies = MoviePage(1, 0, 0, emptyList())),
       onNextPage = {},
-      onPreviousPage = {}
+      onPreviousPage = {},
+      events = emptyFlow(),
+      onAddToWatchlist = {}
     )
   }
 }

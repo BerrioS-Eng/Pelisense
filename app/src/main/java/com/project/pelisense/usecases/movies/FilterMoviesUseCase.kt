@@ -28,13 +28,13 @@ class FilterMoviesUseCase @Inject constructor(
   }
 
   private suspend fun buildMoviesFilterData(): MoviesFilterData {
-    val questionerResponse = questionerResponseStore.state.value ?: QuestionerResponse()
-    filterGenerator.generate(questionerResponse).onSuccess {
-      Log.i("FilterMoviesUseCase", "buildMoviesFilterData: $it")
-      return it
-    }.onFailure { error ->
-      Log.e("FilterMoviesUseCase", "buildMoviesFilterData: $error")
-    }
+//    val questionerResponse = questionerResponseStore.state.value ?: QuestionerResponse()
+//    filterGenerator.generate(questionerResponse).onSuccess {
+//      Log.i("FilterMoviesUseCase", "buildMoviesFilterData: $it")
+//      return it
+//    }.onFailure { error ->
+//      Log.e("FilterMoviesUseCase", "buildMoviesFilterData: $error")
+//    }
     return MoviesFilterData()
   }
 }

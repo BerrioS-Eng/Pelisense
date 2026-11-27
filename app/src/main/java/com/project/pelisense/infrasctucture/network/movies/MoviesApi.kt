@@ -1,9 +1,9 @@
-package com.project.pelisense.network.movies
+package com.project.pelisense.infrasctucture.network.movies
 
 import com.project.pelisense.BuildConfig
-import com.project.pelisense.network.movies.dto.MovieDetailedDto
-import com.project.pelisense.network.movies.dto.MovieGenresResponseDto
-import com.project.pelisense.network.movies.dto.MoviesPageDto
+import com.project.pelisense.infrasctucture.network.movies.dto.MovieDetailedDto
+import com.project.pelisense.infrasctucture.network.movies.dto.MovieGenresResponseDto
+import com.project.pelisense.infrasctucture.network.movies.dto.MoviesPageDto
 import retrofit2.http.GET
 import retrofit2.http.Headers
 import retrofit2.http.Path

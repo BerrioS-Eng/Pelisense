@@ -32,8 +32,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.tooling.preview.Preview
 import coil.compose.AsyncImage
 import com.project.pelisense.domain.data.movies.MoviePreview
+import com.project.pelisense.ui.theme.PelisenseTheme
+import java.time.LocalDate
 import com.project.pelisense.ui.components.CyberGlassCard
 import com.project.pelisense.ui.theme.ChamferedShape
 import com.project.pelisense.ui.theme.CyberOnSurface
@@ -47,6 +50,7 @@ import com.project.pelisense.ui.theme.TechFontFamily
 fun MovieGridCard(
   moviePreview: MoviePreview,
   onMovieClick: () -> Unit,
+  addToWatchlist: () -> Unit,
   modifier: Modifier = Modifier
 ) {
   CyberGlassCard(
@@ -127,7 +131,7 @@ fun MovieGridCard(
               .size(28.dp)
               .clip(CircleShape)
               .border(1.dp, CyberPrimary, CircleShape)
-              .clickable { onMovieClick() },
+              .clickable { addToWatchlist() },
             contentAlignment = Alignment.Center
           ) {
             Icon(
@@ -139,6 +143,34 @@ fun MovieGridCard(
           }
         }
       }
+    }
+  }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun MovieGridCardPreview() {
+  PelisenseTheme {
+    Box(
+      modifier = Modifier
+        .background(Color(0xFF010E10))
+        .padding(16.dp)
+    ) {
+      MovieGridCard(
+        moviePreview = MoviePreview(
+          id = 1,
+          title = "Cyberpunk: Edgerunners",
+          overview = "A street kid trying to survive in a technology and body modification-obsessed city of the future.",
+          genreIds = emptyList(),
+          posterPath = "",
+          date = LocalDate.of(2022, 9, 13),
+          voteAverage = 8.6,
+          runtime = 145
+        ),
+        onMovieClick = {},
+        addToWatchlist = { },
+
+      )
     }
   }
 }

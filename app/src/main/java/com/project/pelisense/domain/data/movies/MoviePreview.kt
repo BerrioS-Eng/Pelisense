@@ -6,7 +6,7 @@ data class MoviePreview(
     val id: Int,
     val title: String,
     val overview: String,
-    val genreIds: List<String>,
+    val genreIds: List<String>? = null,
     val posterPath: String,
     val date: LocalDate?,
     val voteAverage: Double,

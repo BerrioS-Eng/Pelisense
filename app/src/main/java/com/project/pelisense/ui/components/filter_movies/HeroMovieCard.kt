@@ -111,7 +111,7 @@ fun HeroMovieCard(
           horizontalArrangement = Arrangement.spacedBy(8.dp),
           verticalAlignment = Alignment.CenterVertically
         ) {
-          moviePreview.genreIds.forEach { genre ->
+          moviePreview.genreIds?.forEach { genre ->
             CyberChip(text = genre)
           }
           CyberChip(text = moviePreview.duration)

@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -55,220 +56,234 @@ import com.project.pelisense.ui.theme.CyberOnSurfaceVariant
 import com.project.pelisense.ui.theme.CyberPrimary
 import com.project.pelisense.ui.theme.CyberPrimaryBright
 import com.project.pelisense.ui.theme.TechFontFamily
+import com.project.pelisense.ui.ui_states.FavoriteMoviesUIState
 
 @Composable
 fun MyListScreen(
-    onMovieClick: (MovieDetailed) -> Unit,
-    onTabSelected: (CyberTab) -> Unit,
-    onBackClick: () -> Unit
+  state: FavoriteMoviesUIState,
+  onMovieClick: (MovieDetailed) -> Unit,
+  onTabSelected: (CyberTab) -> Unit,
+  onBackClick: () -> Unit
 ) {
-    val savedMovies = SampleData.sampleMovieDetaileds
+  val savedMovies = state.movies
 
-    Scaffold(
-        topBar = {
-            CyberTopBar(
-                title = "MI LISTA",
-                onBackClick = onBackClick,
-                actions = {
-                    IconButton(onClick = { }) {
-                        Icon(
-                            imageVector = Icons.Default.Settings,
-                            contentDescription = "Settings",
-                            tint = CyberPrimary
-                        )
-                    }
-                }
+  Scaffold(
+    topBar = {
+      CyberTopBar(
+        title = "MI LISTA",
+        onBackClick = onBackClick,
+        actions = {
+          IconButton(onClick = { }) {
+            Icon(
+              imageVector = Icons.Default.Settings,
+              contentDescription = "Settings",
+              tint = CyberPrimary
             )
-        },
-        bottomBar = {
-            CyberBottomBar(
-                currentTab = CyberTab.HISTORY,
-                onTabSelected = onTabSelected
-            )
-        },
-        containerColor = CyberBackground
-    ) { innerPadding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            // SUBHEADER: Count & Filter
-            item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "${savedMovies.size} Películas Guardadas",
-                        style = MaterialTheme.typography.bodyLarge.copy(
-                            fontFamily = TechFontFamily,
-                            fontWeight = FontWeight.Medium
-                        ),
-                        color = CyberOnSurfaceVariant
-                    )
-
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .clickable { }
-                            .padding(4.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.FilterList,
-                            contentDescription = "Filter",
-                            tint = CyberPrimary,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = "FILTRAR",
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontFamily = TechFontFamily,
-                                fontWeight = FontWeight.Bold
-                            ),
-                            color = CyberPrimary
-                        )
-                    }
-                }
-            }
-
-            // MOVIE CARDS LIST
-            items(savedMovies) { movie ->
-                SavedMovieCard(
-                    movieDetailed = movie,
-                    onMovieClick = { onMovieClick(movie) }
-                )
-            }
+          }
         }
+      )
+    },
+    bottomBar = {
+      CyberBottomBar(
+        currentTab = CyberTab.HISTORY,
+        onTabSelected = onTabSelected
+      )
+    },
+    containerColor = CyberBackground
+  ) { innerPadding ->
+    savedMovies?.let {
+
+      FavoriteMoviesContent (innerPadding, savedMovies, onMovieClick)
     }
+  }
+}
+
+@Composable
+private fun FavoriteMoviesContent(
+  innerPadding: PaddingValues,
+  savedMovies: List<MovieDetailed>,
+  onMovieClick: (MovieDetailed) -> Unit
+) {
+  LazyColumn(
+    modifier = Modifier
+        .fillMaxSize()
+        .padding(innerPadding)
+        .padding(horizontal = 16.dp, vertical = 12.dp),
+    verticalArrangement = Arrangement.spacedBy(16.dp)
+  ) {
+    // SUBHEADER: Count & Filter
+    item {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Text(
+          text = "${savedMovies.size} Películas Guardadas",
+          style = MaterialTheme.typography.bodyLarge.copy(
+            fontFamily = TechFontFamily,
+            fontWeight = FontWeight.Medium
+          ),
+          color = CyberOnSurfaceVariant
+        )
+
+        Row(
+          verticalAlignment = Alignment.CenterVertically,
+          modifier = Modifier
+              .clickable { }
+              .padding(4.dp)
+        ) {
+          Icon(
+            imageVector = Icons.Default.FilterList,
+            contentDescription = "Filter",
+            tint = CyberPrimary,
+            modifier = Modifier.size(18.dp)
+          )
+          Spacer(modifier = Modifier.width(6.dp))
+          Text(
+            text = "FILTRAR",
+            style = MaterialTheme.typography.labelSmall.copy(
+              fontFamily = TechFontFamily,
+              fontWeight = FontWeight.Bold
+            ),
+            color = CyberPrimary
+          )
+        }
+      }
+    }
+
+    // MOVIE CARDS LIST
+    items(savedMovies) { movie ->
+      SavedMovieCard(
+        movieDetailed = movie,
+        onMovieClick = { onMovieClick(movie) }
+      )
+    }
+  }
 }
 
 @Composable
 private fun SavedMovieCard(
-    movieDetailed: MovieDetailed,
-    onMovieClick: () -> Unit
+  movieDetailed: MovieDetailed,
+  onMovieClick: () -> Unit
 ) {
-    CyberGlassCard(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onMovieClick() },
-        shape = ChamferedShape(topRightCut = 16.dp, bottomLeftCut = 12.dp)
+  CyberGlassCard(
+    modifier = Modifier
+        .fillMaxWidth()
+        .clickable { onMovieClick() },
+    shape = ChamferedShape(topRightCut = 16.dp, bottomLeftCut = 12.dp)
+  ) {
+    Row(
+      modifier = Modifier
+          .fillMaxWidth()
+          .height(180.dp)
+          .background(Color(0xFF041C1E))
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(180.dp)
-                .background(Color(0xFF041C1E))
-        ) {
-            // Poster Left
-            Box(
-                modifier = Modifier
-                    .width(120.dp)
-                    .fillMaxSize()
-                    .background(Color(0xFF0C2F30))
-            ) {
-                if (movieDetailed.fullPosterUrl.isNotBlank()) {
-                    AsyncImage(
-                        model = movieDetailed.fullPosterUrl,
-                        contentDescription = movieDetailed.title,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                } else {
-                    Canvas(modifier = Modifier.fillMaxSize()) {
-                        drawPath(
-                            path = Path().apply {
-                                moveTo(0f, size.height * 0.3f)
-                                lineTo(size.width, size.height)
-                                lineTo(0f, size.height)
-                                close()
-                            },
-                            color = Color(0x3346E5E5)
-                        )
-                    }
-                }
-
-                // Rating Badge top left
-                Box(modifier = Modifier.padding(8.dp)) {
-                    CyberBadge(
-                        text = "⭐ ${movieDetailed.ratingFormatted}",
-                        icon = Icons.Default.Star
-                    )
-                }
-            }
-
-            // Content Right
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxSize()
-                    .padding(14.dp),
-                verticalArrangement = Arrangement.SpaceBetween
-            ) {
-                Column {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        movieDetailed.genres.take(2).forEach { genre ->
-                            CyberChip(text = genre)
-                        }
-                        CyberChip(text = movieDetailed.year)
-                    }
-
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    Text(
-                        text = movieDetailed.title,
-                        style = MaterialTheme.typography.headlineSmall.copy(
-                            fontFamily = TechFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 18.sp
-                        ),
-                        color = CyberPrimaryBright,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-
-                // Action Buttons: DETALLES & Bookmark
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    CyberButton(
-                        text = "DETALLES",
-                        onClick = onMovieClick,
-                        icon = Icons.Default.Info,
-                        modifier = Modifier.height(40.dp)
-                    )
-
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .background(
-                                color = Color(0xFF082E30),
-                                shape = ChamferedShape(topRightCut = 6.dp)
-                            )
-                            .border(
-                                width = 1.dp,
-                                color = CyberGlassBorder,
-                                shape = ChamferedShape(topRightCut = 6.dp)
-                            )
-                            .clickable { },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Bookmark,
-                            contentDescription = "Saved",
-                            tint = CyberPrimary,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
-            }
+      // Poster Left
+      Box(
+        modifier = Modifier
+            .width(120.dp)
+            .fillMaxSize()
+            .background(Color(0xFF0C2F30))
+      ) {
+        if (movieDetailed.fullPosterUrl.isNotBlank()) {
+          AsyncImage(
+            model = movieDetailed.fullPosterUrl,
+            contentDescription = movieDetailed.title,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+          )
+        } else {
+          Canvas(modifier = Modifier.fillMaxSize()) {
+            drawPath(
+              path = Path().apply {
+                moveTo(0f, size.height * 0.3f)
+                lineTo(size.width, size.height)
+                lineTo(0f, size.height)
+                close()
+              },
+              color = Color(0x3346E5E5)
+            )
+          }
         }
+
+        // Rating Badge top left
+        Box(modifier = Modifier.padding(8.dp)) {
+          CyberBadge(
+            text = "⭐ ${movieDetailed.ratingFormatted}",
+            icon = Icons.Default.Star
+          )
+        }
+      }
+
+      // Content Right
+      Column(
+        modifier = Modifier
+            .weight(1f)
+            .fillMaxSize()
+            .padding(14.dp),
+        verticalArrangement = Arrangement.SpaceBetween
+      ) {
+        Column {
+          Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            movieDetailed.genres.take(2).forEach { genre ->
+              CyberChip(text = genre)
+            }
+            CyberChip(text = movieDetailed.year)
+          }
+
+          Spacer(modifier = Modifier.height(10.dp))
+
+          Text(
+            text = movieDetailed.title,
+            style = MaterialTheme.typography.headlineSmall.copy(
+              fontFamily = TechFontFamily,
+              fontWeight = FontWeight.Bold,
+              fontSize = 18.sp
+            ),
+            color = CyberPrimaryBright,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+          )
+        }
+
+        // Action Buttons: DETALLES & Bookmark
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.SpaceBetween,
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          CyberButton(
+            text = "DETALLES",
+            onClick = onMovieClick,
+            icon = Icons.Default.Info,
+            modifier = Modifier.height(40.dp)
+          )
+
+          Box(
+            modifier = Modifier
+                .size(40.dp)
+                .background(
+                    color = Color(0xFF082E30),
+                    shape = ChamferedShape(topRightCut = 6.dp)
+                )
+                .border(
+                    width = 1.dp,
+                    color = CyberGlassBorder,
+                    shape = ChamferedShape(topRightCut = 6.dp)
+                )
+                .clickable { },
+            contentAlignment = Alignment.Center
+          ) {
+            Icon(
+              imageVector = Icons.Default.Bookmark,
+              contentDescription = "Saved",
+              tint = CyberPrimary,
+              modifier = Modifier.size(20.dp)
+            )
+          }
+        }
+      }
     }
+  }
 }

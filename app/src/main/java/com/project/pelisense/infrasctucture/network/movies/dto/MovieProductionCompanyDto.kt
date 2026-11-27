@@ -1,4 +1,4 @@
-package com.project.pelisense.network.movies.dto
+package com.project.pelisense.infrasctucture.network.movies.dto
 
 import kotlinx.serialization.Serializable
 
