@@ -34,11 +34,11 @@ class FilterMoviesViewModel @Inject constructor(
     retrieveMovies(page = 1)
   }
 
-  fun retrieveMovies(page: Int) {
+  fun retrieveMovies(page: Int, forceRefresh: Boolean = false) {
     viewModelScope.launch {
       _state.update { it.copy(isLoading = true, errorMessage = null) }
       runCatching {
-        filterMoviesUseCase.execute(page = page)
+        filterMoviesUseCase.execute(page = page, forceRefresh = forceRefresh)
       }.onSuccess { moviesPage ->
         _state.update {
           it.copy(

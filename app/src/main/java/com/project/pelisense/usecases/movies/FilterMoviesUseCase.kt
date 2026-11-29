@@ -19,6 +19,10 @@ class FilterMoviesUseCase @Inject constructor(
 
   private var cachedFilterData: MoviesFilterData? = null
 
+  fun invalidateCache() {
+    cachedFilterData = null
+  }
+
   suspend fun execute(page: Int = 1, forceRefresh: Boolean = false): MoviePage {
     if (cachedFilterData == null || forceRefresh) {
       cachedFilterData = buildMoviesFilterData()
@@ -28,13 +32,15 @@ class FilterMoviesUseCase @Inject constructor(
   }
 
   private suspend fun buildMoviesFilterData(): MoviesFilterData {
-//    val questionerResponse = questionerResponseStore.state.value ?: QuestionerResponse()
-//    filterGenerator.generate(questionerResponse).onSuccess {
-//      Log.i("FilterMoviesUseCase", "buildMoviesFilterData: $it")
-//      return it
-//    }.onFailure { error ->
-//      Log.e("FilterMoviesUseCase", "buildMoviesFilterData: $error")
-//    }
-    return MoviesFilterData()
+    val questionerResponse = questionerResponseStore.state.value ?: QuestionerResponse()
+    return filterGenerator.generate(questionerResponse).getOrElse { error ->
+      Log.e("FilterMoviesUseCase", "buildMoviesFilterData failed", error)
+      throw IllegalStateException(
+        "No se pudieron generar filtros con IA: ${error.message ?: "error desconocido"}",
+        error
+      )
+    }.also {
+      Log.i("FilterMoviesUseCase", "buildMoviesFilterData: $it")
+    }
   }
 }

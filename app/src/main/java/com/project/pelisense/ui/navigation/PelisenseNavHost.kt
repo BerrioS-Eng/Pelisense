@@ -68,8 +68,15 @@ fun PelisenseNavHost(
       val state by questionerViewModel.state.collectAsStateWithLifecycle()
       QuestionnaireScreen(
         onGenerateClick = {
-          navController.navigate(PelisenseRoutes.HOME) {
-            popUpTo(PelisenseRoutes.WELCOME) { inclusive = false }
+          val homeEntry = runCatching { navController.getBackStackEntry(PelisenseRoutes.HOME) }.getOrNull()
+          if (homeEntry != null) {
+            homeEntry.savedStateHandle["refresh_filters"] = true
+            navController.popBackStack(PelisenseRoutes.HOME, inclusive = false)
+          } else {
+            navController.navigate(PelisenseRoutes.HOME) {
+              popUpTo(PelisenseRoutes.WELCOME) { inclusive = false }
+              launchSingleTop = true
+            }
           }
         },
         onBackClick = {
@@ -81,10 +88,18 @@ fun PelisenseNavHost(
     }
 
     // HOME / CATALOG SCREEN
-    composable(PelisenseRoutes.HOME) {
+    composable(PelisenseRoutes.HOME) { backStackEntry ->
       val viewModel: FilterMoviesViewModel = hiltViewModel()
       val state by viewModel.state.collectAsStateWithLifecycle()
-      val events =  viewModel.events
+      val events = viewModel.events
+      val refresh = backStackEntry.savedStateHandle.get<Boolean>("refresh_filters") == true
+
+      androidx.compose.runtime.LaunchedEffect(refresh) {
+        if (refresh) {
+          viewModel.retrieveMovies(page = 1, forceRefresh = true)
+          backStackEntry.savedStateHandle["refresh_filters"] = false
+        }
+      }
 
       HomeScreen(
         onMovieClick = { movieId ->
@@ -107,7 +122,7 @@ fun PelisenseNavHost(
         events = events,
         onNextPage = { viewModel.nextPage() },
         onPreviousPage = { viewModel.previousPage() },
-        onAddToWatchlist = {  viewModel.onAddToWatchlist(it) }
+        onAddToWatchlist = { viewModel.onAddToWatchlist(it) }
       )
     }
 

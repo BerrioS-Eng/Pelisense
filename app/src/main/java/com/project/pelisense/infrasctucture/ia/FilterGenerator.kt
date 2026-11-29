@@ -19,19 +19,19 @@ class FilterGenerator @Inject constructor() {
 
   private val model = Firebase.ai(backend = GenerativeBackend.googleAI())
     .generativeModel(
-      modelName = "gemini-3.8-flash",
+      modelName = "gemini-3.5-flash",
       systemInstruction = content { text(filteringMoviesPrompt) },
       generationConfig = generationConfig {
         responseMimeType = "application/json"
         responseSchema = filterMovieSchema
         temperature = 0.4f
-        thinkingConfig = thinkingConfig { thinkingBudget = 0 }
       }
     )
 
-  private val json  = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+  private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
-  private val validGenres = setOf(28,12,16,35,80,99,18,10751,14,27,9648,10749,878,53,36,10402,10752,37)
+  private val validGenres =
+    setOf(28, 12, 16, 35, 80, 99, 18, 10751, 14, 27, 9648, 10749, 878, 53, 36, 10402, 10752, 37)
   private val validSort = setOf("popularity.desc", "vote_average.desc", "primary_release_date.desc")
   private val dateRegex = Regex("""\d{4}-\d{2}-\d{2}""")
 

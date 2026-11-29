@@ -74,7 +74,10 @@ fun QuestionnaireScreen(
             ) {
                 CyberButton(
                     text = "GENERAR RECOMENDACIONES",
-                    onClick = onGenerateClick,
+                    onClick = {
+                        onEvent(QuestionnaireEvent.Submit)
+                        onGenerateClick()
+                    },
                     icon = Icons.Default.Movie,
                     modifier = Modifier.fillMaxWidth()
                 )

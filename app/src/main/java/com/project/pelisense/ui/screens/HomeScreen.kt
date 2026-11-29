@@ -133,6 +133,22 @@ fun HomeScreen(
         )
       }
 
+      state.errorMessage != null -> {
+        Box(
+          modifier = Modifier
+            .fillMaxSize()
+            .padding(innerPadding)
+            .padding(24.dp),
+          contentAlignment = Alignment.Center
+        ) {
+          Text(
+            text = state.errorMessage,
+            color = MaterialTheme.colorScheme.error,
+            style = MaterialTheme.typography.bodyMedium
+          )
+        }
+      }
+
       else -> {
         NoMoviesFoundContent(innerPadding = innerPadding)
       }

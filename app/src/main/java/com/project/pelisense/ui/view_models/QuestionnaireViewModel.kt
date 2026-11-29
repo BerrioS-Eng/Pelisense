@@ -40,7 +40,9 @@ class QuestionnaireViewModel @Inject constructor(
     }
   }
 
-  private fun submit() = questionerResponseStore.updateState(_state.value)
+  private fun submit() {
+    questionerResponseStore.updateState(_state.value)
+  }
   private fun addFeeling(feeling: Feelings) =
     _state.update { it.copy(feelings = it.feelings + feeling) }
 
